@@ -2,8 +2,8 @@
 
 This MCP server talks to a Trimble X9 laser scanner over the scanner's own
 local HTTP API (or, in bridge mode, to a bridge service that does), for
-interoperability with a scanner its author owns. This file records how the
-knowledge of that API was obtained.
+interoperability with a real scanner. This file records how the knowledge of
+that API was obtained.
 
 ## What this repository does not contain
 
@@ -12,16 +12,16 @@ knowledge of that API was obtained.
 
 ## How the API knowledge was obtained
 
-**Every request the server makes was checked against our own scanner** by
+**Every request the server makes was checked against a real scanner** by
 sending it and reading the response (October 2026). The tests use a stub of
 the scanner, not captured data.
 
 **How it was first discovered.** The port, base path and route names were
 first identified by reading text strings in the vendor's Windows field
-software, installed on our own tablet (nothing was executed, decompiled or
+software, installed on a tablet (nothing was executed, decompiled or
 copied). The area-scan value `AreaScan` was first seen the same way. Each was
 treated as a hypothesis and kept only after the scanner confirmed it. This is
-interoperability reverse engineering of our own equipment, not a two-team
+interoperability reverse engineering of a real scanner, not a two-team
 clean-room process.
 
 ## Behavior the server relies on, as observed on the scanner
